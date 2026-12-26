@@ -127,19 +127,27 @@ export function SignerBar({
   return (
     <header className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-lg backdrop-blur">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400" />
-            <h1 className="text-lg font-semibold tracking-tight text-white">
-              PolicyMesh Studio
-            </h1>
-            <span className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-              Stellar Testnet
-            </span>
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.svg"
+            alt="PolicyMesh Logo"
+            className="h-10 w-10 rounded-xl border border-slate-700/80 shadow-md"
+          />
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              <h1 className="text-lg font-semibold tracking-tight text-white">
+                PolicyMesh Studio
+              </h1>
+              <span className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
+                Stellar Testnet
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-400">
+              OpenZeppelin Soroban Smart Account Policy-as-Code &amp; MPP 402 Watchtower
+            </p>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            OpenZeppelin Soroban Smart Account Policy-as-Code &amp; MPP 402 Watchtower
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/logo.png" alt="PolicyMesh Logo" width="96" />
+</p>
+
 # PolicyMesh Studio
 
 [![Web CI](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml/badge.svg)](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml)
