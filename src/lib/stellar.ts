@@ -15,7 +15,8 @@ export const STELLAR_CONFIG = {
     process.env.NEXT_PUBLIC_SOROBAN_RPC_URL ||
     "https://soroban-testnet.stellar.org",
   watchtowerUrl:
-    process.env.NEXT_PUBLIC_WATCHTOWER_URL || "http://localhost:3001",
+    process.env.NEXT_PUBLIC_WATCHTOWER_URL ||
+    "https://policymesh-watchtower.onrender.com",
   registryContractId: process.env.NEXT_PUBLIC_REGISTRY_CONTRACT_ID || "",
   duressContractId: process.env.NEXT_PUBLIC_DURESS_CONTRACT_ID || "",
   spendCapContractId: process.env.NEXT_PUBLIC_SPEND_CAP_CONTRACT_ID || "",
