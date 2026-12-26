@@ -6,6 +6,9 @@
 
 [![Web CI](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml/badge.svg)](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live App](https://img.shields.io/badge/Live%20App-policymesh--studio.vercel.app-0ea5e9)](https://policymesh-studio.vercel.app/)
+
+**Live Studio:** **[https://policymesh-studio.vercel.app/](https://policymesh-studio.vercel.app/)**
 
 Next.js App Router dashboard for composing **PolicyMesh** Soroban Smart Account policies, running live Stellar Testnet `HostError` attack simulations, and inspecting **MPP 402 Watchtower** receipts.
 
