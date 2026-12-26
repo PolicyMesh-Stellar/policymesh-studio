@@ -8,5 +8,6 @@ coverage/
 .env.*.local
 !.env.local.example
 next-env.d.ts
+*.tsbuildinfo
 .DS_Store
 Thumbs.db
