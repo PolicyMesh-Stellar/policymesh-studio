@@ -24,7 +24,7 @@ Next.js App Router dashboard for composing **PolicyMesh** Soroban Smart Account 
 | **`duress-policy`** | `CDERPYJNBZIAGJ6SIKMGHNR74OBNKUN4CUQTSS5UJN74LSFRPJWY4DAW` |
 | **`agent-spend-cap`** | `CAP54CZFFZRZU62JGECQQY5EKEYFQLZV23L4QZU2ESM432ZOTLQ5XHYA` |
 
-Full documentation & hosting topology (Vercel + Render): [PolicyMesh Docs](https://github.com/PolicyMesh-Stellar/policymesh-contracts/blob/main/docs/SUMMARY.md).
+Full documentation & hosting topology (Vercel + Render): **[policymesh-stellar.github.io](https://policymesh-stellar.github.io)**
 
 ## Quickstart
 
@@ -54,7 +54,7 @@ npm run build
 | **PolicyMesh Core** | [@techAlhaji](https://github.com/techAlhaji) | `ademolabuild@gmail.com` |
 
 ## Contributing & Security
-See [CONTRIBUTING.md](CONTRIBUTING.md) and open [`drips-wave`](https://github.com/PolicyMesh-Stellar/policymesh-studio/issues?q=is%3Aopen+label%3Adrips-wave) issues. Configured strictly for **Stellar Testnet** and **unaudited** — see [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and browse [open issues](https://github.com/PolicyMesh-Stellar/policymesh-studio/issues) by `area:*` label. Configured strictly for **Stellar Testnet** and **unaudited** — see [SECURITY.md](SECURITY.md).
 
 ## Contributors
 
