@@ -1,6 +1,6 @@
 # PolicyMesh Studio
 
-[![Web CI](https://github.com/techAlhaji/policymesh-studio/actions/workflows/web-ci.yml/badge.svg)](https://github.com/techAlhaji/policymesh-studio/actions/workflows/web-ci.yml)
+[![Web CI](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml/badge.svg)](https://github.com/PolicyMesh-Stellar/policymesh-studio/actions/workflows/web-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Interactive Next.js App Router dashboard for composing **PolicyMesh** Soroban Smart Account policies, running live Stellar Testnet `HostError` attack simulations, and inspecting **MPP 402 Watchtower** receipts.
@@ -30,9 +30,9 @@ npm run build
 ```
 
 ## Ecosystem Repositories
-- **Contracts:** [`techAlhaji/policymesh-contracts`](https://github.com/techAlhaji/policymesh-contracts)
-- **TypeScript SDK & MPP 402 Watchtower:** [`techAlhaji/policymesh-sdk`](https://github.com/techAlhaji/policymesh-sdk)
-- **Web Studio & Attack Sandbox:** [`techAlhaji/policymesh-studio`](https://github.com/techAlhaji/policymesh-studio)
+- **Contracts:** [`PolicyMesh-Stellar/policymesh-contracts`](https://github.com/PolicyMesh-Stellar/policymesh-contracts)
+- **TypeScript SDK & MPP 402 Watchtower:** [`PolicyMesh-Stellar/policymesh-sdk`](https://github.com/PolicyMesh-Stellar/policymesh-sdk)
+- **Web Studio & Attack Sandbox:** [`PolicyMesh-Stellar/policymesh-studio`](https://github.com/PolicyMesh-Stellar/policymesh-studio)
 
 ## Security
 This application is **unaudited** and configured strictly for **Stellar Testnet**. Never paste Mainnet secret keys into browser environments. See [SECURITY.md](SECURITY.md).

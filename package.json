@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Interactive Next.js Studio, WebAuthn Passkey / Ed25519 Sandbox, and Attack Simulator for PolicyMesh Soroban Smart Account Policies.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PolicyMesh-Stellar/policymesh-studio.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
