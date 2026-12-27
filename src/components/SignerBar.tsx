@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   fundWithFriendbot,
   generateSandboxKeypair,
   type ReceiptEntry,
   type SignerSession,
 } from "@/lib/stellar";
+import {
+  CheckIcon,
+  CopyIcon,
+  FingerprintIcon,
+  InfoIcon,
+  KeyIcon,
+  Spinner,
+} from "@/components/icons";
 
 interface SignerBarProps {
   signer: SignerSession | null;
@@ -30,6 +38,15 @@ export function SignerBar({
 }: SignerBarProps) {
   const [busy, setBusy] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    },
+    [],
+  );
 
   async function handleWebAuthnRegister() {
     if (
@@ -38,7 +55,7 @@ export function SignerBar({
       !navigator.credentials
     ) {
       setStatusMessage(
-        "WebAuthn hardware is unavailable in this browser. Use Ed25519 Testnet Sandbox.",
+        "WebAuthn hardware is unavailable in this browser. Use the Ed25519 sandbox key instead.",
       );
       return;
     }
@@ -80,10 +97,12 @@ export function SignerBar({
         label: `Passkey (${credId.slice(0, 10)}...)`,
         credentialId: credId,
       });
-      setStatusMessage("WebAuthn P-256 Passkey registered and bound to Smart Account session.");
+      setStatusMessage(
+        "WebAuthn P-256 passkey registered and bound to this smart account session.",
+      );
     } catch (err) {
       setStatusMessage(
-        `Passkey unavailable (${err instanceof Error ? err.message : "cancelled"}). Try Ed25519 Sandbox mode.`,
+        `Passkey unavailable (${err instanceof Error ? err.message : "cancelled"}). Try the Ed25519 sandbox key.`,
       );
     } finally {
       setBusy(false);
@@ -98,7 +117,9 @@ export function SignerBar({
       label: "Ed25519 Testnet Sandbox",
       funded: false,
     });
-    setStatusMessage("Ephemeral Ed25519 Testnet sandbox keypair generated in memory.");
+    setStatusMessage(
+      "Ephemeral Ed25519 Testnet keypair generated in memory.",
+    );
   }
 
   async function handleFriendbotFund() {
@@ -124,87 +145,162 @@ export function SignerBar({
     setBusy(false);
   }
 
-  return (
-    <header className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-lg backdrop-blur">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.svg"
-            alt="PolicyMesh Logo"
-            className="h-10 w-10 rounded-xl border border-slate-700/80 shadow-md"
-          />
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              <h1 className="text-lg font-semibold tracking-tight text-white">
-                PolicyMesh Studio
-              </h1>
-              <span className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-                Stellar Testnet
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs text-slate-400">
-              OpenZeppelin Soroban Smart Account Policy-as-Code &amp; MPP 402 Watchtower
-            </p>
-          </div>
-        </div>
+  async function handleCopyAddress() {
+    if (!signer) return;
+    try {
+      await navigator.clipboard.writeText(signer.address);
+      setCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard access is optional; the address stays selectable.
+    }
+  }
 
-        <div className="flex flex-wrap items-center gap-2">
-          {signer ? (
-            <>
-              <div className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs">
-                <div className="font-medium text-emerald-300">{signer.label}</div>
-                <div className="font-mono text-slate-300">
-                  {signer.address.slice(0, 8)}...{signer.address.slice(-8)}
-                </div>
+  function handleDisconnect() {
+    setStatusMessage("");
+    onSignerChange(null);
+  }
+
+  return (
+    <section
+      aria-label="Signer session"
+      className="card flex flex-col gap-5 p-5 sm:p-6"
+    >
+      {signer ? (
+        <>
+          <div className="flex items-start gap-4">
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-2 text-ink">
+              {signer.mode === "webauthn" ? (
+                <FingerprintIcon className="h-[19px] w-[19px]" />
+              ) : (
+                <KeyIcon className="h-[19px] w-[19px]" />
+              )}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-ok"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="eyebrow text-faint">Session active</p>
+              <h2 className="mt-1.5 truncate text-[16px] font-semibold tracking-[-0.01em] text-ink">
+                {signer.label}
+              </h2>
+              <div className="mt-1 flex items-center gap-1">
+                <code className="truncate font-mono text-[11.5px] text-muted">
+                  {signer.address.slice(0, 8)}…{signer.address.slice(-8)}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  aria-label={copied ? "Address copied" : "Copy address"}
+                  title={copied ? "Copied" : "Copy address"}
+                  className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+                >
+                  {copied ? (
+                    <CheckIcon className="h-3.5 w-3.5 text-ok" />
+                  ) : (
+                    <CopyIcon className="h-3.5 w-3.5" />
+                  )}
+                </button>
               </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                signer.funded
+                  ? "border-ok/25 bg-ok/[0.07] text-ok"
+                  : "border-warn/25 bg-warn/[0.07] text-warn"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  signer.funded ? "bg-ok" : "bg-warn"
+                }`}
+              />
+              {signer.funded ? "Funded on Testnet" : "Not funded"}
+            </span>
+
+            <div className="ml-auto flex items-center gap-2">
               {!signer.funded && (
                 <button
                   type="button"
                   disabled={busy}
                   onClick={handleFriendbotFund}
-                  className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/25 disabled:opacity-50"
+                  className="btn btn-primary"
                 >
-                  Fund Testnet XLM
+                  {busy && <Spinner />}
+                  {busy ? "Funding…" : "Fund 10,000 XLM"}
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => onSignerChange(null)}
-                className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700"
+                onClick={handleDisconnect}
+                className="btn btn-secondary"
               >
                 Disconnect
               </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleWebAuthnRegister}
-                className="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
-              >
-                Register WebAuthn Passkey
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleSandboxConnect}
-                className="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50"
-              >
-                Ed25519 Testnet Sandbox
-              </button>
-            </>
-          )}
-        </div>
-      </div>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-2 text-ink">
+              <KeyIcon className="h-[19px] w-[19px]" />
+            </div>
+            <div className="min-w-0">
+              <p className="eyebrow text-faint">Session</p>
+              <h2 className="mt-1.5 text-[16px] font-semibold tracking-[-0.01em] text-ink">
+                Connect a signer
+              </h2>
+              <p className="mt-1.5 max-w-[36ch] text-[13px] leading-relaxed text-muted">
+                Bind a WebAuthn passkey, or mint an ephemeral Ed25519 keypair
+                on Testnet. Keys live only in this tab.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleWebAuthnRegister}
+              className="btn btn-primary flex-1"
+            >
+              {busy ? (
+                <Spinner />
+              ) : (
+                <FingerprintIcon className="h-4 w-4" />
+              )}
+              {busy ? "Waiting for passkey…" : "Register passkey"}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleSandboxConnect}
+              className="btn btn-secondary sm:flex-1"
+            >
+              <KeyIcon className="h-4 w-4" />
+              Ed25519 sandbox
+            </button>
+          </div>
+        </>
+      )}
 
       {statusMessage && (
-        <p className="mt-3 rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-1.5 text-xs text-slate-300">
-          {statusMessage}
+        <p
+          role="status"
+          aria-live="polite"
+          className="flex items-start gap-2 rounded-[10px] bg-surface-2 px-3.5 py-2.5 text-[12px] leading-relaxed text-muted"
+        >
+          <InfoIcon className="mt-[3px] h-3.5 w-3.5 shrink-0 text-faint" />
+          <span>{statusMessage}</span>
         </p>
       )}
-    </header>
+    </section>
   );
 }
