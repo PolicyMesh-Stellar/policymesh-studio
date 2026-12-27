@@ -36,10 +36,11 @@ export function SignerBar({
   onSignerChange,
   onReceipt,
 }: SignerBarProps) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"passkey" | "fund" | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const passkeyAttempt = useRef(0);
 
   useEffect(
     () => () => {
@@ -60,7 +61,9 @@ export function SignerBar({
       return;
     }
 
-    setBusy(true);
+    const attempt = passkeyAttempt.current + 1;
+    passkeyAttempt.current = attempt;
+    setBusy("passkey");
     setStatusMessage("");
     try {
       const challenge = crypto.getRandomValues(new Uint8Array(32));
@@ -84,6 +87,8 @@ export function SignerBar({
         },
       })) as PublicKeyCredential | null;
 
+      if (attempt !== passkeyAttempt.current) return;
+
       if (!credential) {
         setStatusMessage("Passkey registration was cancelled.");
         return;
@@ -101,15 +106,19 @@ export function SignerBar({
         "WebAuthn P-256 passkey registered and bound to this smart account session.",
       );
     } catch (err) {
+      if (attempt !== passkeyAttempt.current) return;
       setStatusMessage(
         `Passkey unavailable (${err instanceof Error ? err.message : "cancelled"}). Try the Ed25519 sandbox key.`,
       );
     } finally {
-      setBusy(false);
+      if (attempt === passkeyAttempt.current) setBusy(null);
     }
   }
 
   function handleSandboxConnect() {
+    // Drop any passkey prompt that is still open so it cannot replace this key.
+    passkeyAttempt.current += 1;
+    setBusy(null);
     const kp = generateSandboxKeypair();
     onSignerChange({
       mode: "ed25519-sandbox",
@@ -124,7 +133,7 @@ export function SignerBar({
 
   async function handleFriendbotFund() {
     if (!signer) return;
-    setBusy(true);
+    setBusy("fund");
     setStatusMessage("Requesting Testnet XLM from Friendbot...");
     const result = await fundWithFriendbot(signer.address);
     if (result.ok) {
@@ -142,7 +151,7 @@ export function SignerBar({
     } else {
       setStatusMessage(`Friendbot error: ${result.error ?? "unknown error"}`);
     }
-    setBusy(false);
+    setBusy(null);
   }
 
   async function handleCopyAddress() {
@@ -248,12 +257,12 @@ export function SignerBar({
               {!signer.funded && (
                 <button
                   type="button"
-                  disabled={busy}
+                  disabled={busy !== null}
                   onClick={handleFriendbotFund}
                   className="btn btn-primary"
                 >
-                  {busy && <Spinner />}
-                  {busy ? "Funding…" : "Fund 10,000 XLM"}
+                  {busy === "fund" && <Spinner />}
+                  {busy === "fund" ? "Funding…" : "Fund 10,000 XLM"}
                 </button>
               )}
               <button
@@ -287,20 +296,19 @@ export function SignerBar({
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
-              disabled={busy}
+              disabled={busy !== null}
               onClick={handleWebAuthnRegister}
               className="btn btn-primary flex-1"
             >
-              {busy ? (
+              {busy === "passkey" ? (
                 <Spinner />
               ) : (
                 <FingerprintIcon className="h-4 w-4" />
               )}
-              {busy ? "Waiting for passkey…" : "Register passkey"}
+              {busy === "passkey" ? "Waiting for passkey…" : "Register passkey"}
             </button>
             <button
               type="button"
-              disabled={busy}
               onClick={handleSandboxConnect}
               className="btn btn-secondary sm:flex-1"
             >
