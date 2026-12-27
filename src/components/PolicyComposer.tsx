@@ -77,13 +77,13 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
       <div className="divide-y divide-line">
         {/* DuressPolicy */}
         <div className="px-5 py-6 sm:px-8 sm:py-7">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-danger/20 bg-danger/[0.07] text-danger">
-                <ShieldIcon className="h-[18px] w-[18px]" />
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-danger/20 bg-danger/[0.07] text-danger">
+              <ShieldIcon className="h-[18px] w-[18px]" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 pt-1">
                   <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                     Duress policy
                   </h3>
@@ -91,55 +91,57 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
                     DuressPolicy
                   </code>
                 </div>
-                <p className="mt-1 max-w-[42ch] text-[13px] leading-relaxed text-muted">
-                  Locks the account during coercion. Only the guardian can
-                  start recovery after the delay.
-                </p>
-              </div>
-            </div>
 
-            <div className="flex items-center gap-3">
-              <div className="text-right">
-                <p
-                  className={`text-[12px] font-medium ${
-                    policy.duress.locked ? "text-danger" : "text-muted"
-                  }`}
-                >
-                  {policy.duress.locked ? "Armed" : "Disarmed"}
-                </p>
-                <p className="mt-0.5 text-[10.5px] text-faint">
-                  {policy.duress.locked
-                    ? "Transfers locked"
-                    : "Transfers allowed"}
-                </p>
+                <div className="flex shrink-0 items-center gap-2.5">
+                  <div className="text-right">
+                    <p
+                      className={`text-[12px] font-medium ${
+                        policy.duress.locked ? "text-danger" : "text-muted"
+                      }`}
+                    >
+                      {policy.duress.locked ? "Armed" : "Disarmed"}
+                    </p>
+                    <p className="mt-0.5 hidden text-[10.5px] text-faint sm:block">
+                      {policy.duress.locked
+                        ? "Transfers locked"
+                        : "Transfers allowed"}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={policy.duress.locked}
+                    aria-label="Arm duress policy"
+                    onClick={() =>
+                      onChange({
+                        ...policy,
+                        duress: {
+                          ...policy.duress,
+                          locked: !policy.duress.locked,
+                        },
+                      })
+                    }
+                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border p-[3px] transition-colors duration-200 ${
+                      policy.duress.locked
+                        ? "border-danger bg-danger"
+                        : "border-line-strong bg-surface-2"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-[20px] w-[20px] rounded-full bg-white shadow-[0_1px_2px_rgba(25,24,21,0.28)] transition-transform duration-200 ${
+                        policy.duress.locked
+                          ? "translate-x-[20px]"
+                          : "translate-x-0"
+                      }`}
+                    />
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={policy.duress.locked}
-                aria-label="Arm duress policy"
-                onClick={() =>
-                  onChange({
-                    ...policy,
-                    duress: {
-                      ...policy.duress,
-                      locked: !policy.duress.locked,
-                    },
-                  })
-                }
-                className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border p-[3px] transition-colors duration-200 ${
-                  policy.duress.locked
-                    ? "border-danger bg-danger"
-                    : "border-line-strong bg-surface-2"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`block h-[20px] w-[20px] rounded-full bg-white shadow-[0_1px_2px_rgba(25,24,21,0.28)] transition-transform duration-200 ${
-                    policy.duress.locked ? "translate-x-[20px]" : "translate-x-0"
-                  }`}
-                />
-              </button>
+              <p className="mt-1.5 max-w-[46ch] text-[13px] leading-relaxed text-muted">
+                Locks the account during coercion. Only the guardian can
+                start recovery after the delay.
+              </p>
             </div>
           </div>
 
@@ -242,13 +244,13 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
 
         {/* AgentSpendCap */}
         <div className="px-5 py-6 sm:px-8 sm:py-7">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-warn/25 bg-warn/[0.07] text-warn">
-                <GaugeIcon className="h-[18px] w-[18px]" />
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-warn/25 bg-warn/[0.07] text-warn">
+              <GaugeIcon className="h-[18px] w-[18px]" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 pt-1">
                   <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                     Agent spend cap
                   </h3>
@@ -256,20 +258,20 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
                     AgentSpendCap
                   </code>
                 </div>
-                <p className="mt-1 max-w-[42ch] text-[13px] leading-relaxed text-muted">
-                  Limits how much an AI agent can move inside a rolling ledger
-                  window.
-                </p>
-              </div>
-            </div>
 
-            <div className="text-right">
-              <p className="font-mono text-[12.5px] tabular-nums text-ink">
-                {policy.spendCap.maxXlmPerWindow.trim() || "0"}{" "}
-                <span className="text-muted">XLM</span>
-              </p>
-              <p className="mt-0.5 text-[10.5px] text-faint">
-                per {approxWindowMins} min window
+                <div className="shrink-0 text-right">
+                  <p className="font-mono text-[12.5px] tabular-nums text-ink">
+                    {policy.spendCap.maxXlmPerWindow.trim() || "0"}{" "}
+                    <span className="text-muted">XLM</span>
+                  </p>
+                  <p className="mt-0.5 hidden text-[10.5px] text-faint sm:block">
+                    per {approxWindowMins} min window
+                  </p>
+                </div>
+              </div>
+              <p className="mt-1.5 max-w-[46ch] text-[13px] leading-relaxed text-muted">
+                Limits how much an AI agent can move inside a rolling ledger
+                window.
               </p>
             </div>
           </div>

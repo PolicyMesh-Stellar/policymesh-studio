@@ -147,14 +147,34 @@ export function SignerBar({
 
   async function handleCopyAddress() {
     if (!signer) return;
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(signer.address);
-      setCopied(true);
-      if (copyTimer.current) clearTimeout(copyTimer.current);
-      copyTimer.current = setTimeout(() => setCopied(false), 1600);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(signer.address);
+        ok = true;
+      }
     } catch {
-      // Clipboard access is optional; the address stays selectable.
+      ok = false;
     }
+    if (!ok) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = signer.address;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return;
+    setCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 1600);
   }
 
   function handleDisconnect() {
