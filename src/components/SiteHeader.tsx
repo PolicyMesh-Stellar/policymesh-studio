@@ -8,21 +8,21 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 rounded-lg"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg sm:gap-3"
           aria-label="PolicyMesh Studio, back to top"
         >
-          <BrandMark className="h-8 w-8 text-ink" />
+          <BrandMark className="h-8 w-8 shrink-0" />
           <span className="flex items-baseline gap-2">
             <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
               PolicyMesh
             </span>
-            <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <span className="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:inline">
               Studio
             </span>
           </span>
         </a>
 
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-ink-2">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-50 motion-reduce:hidden" />

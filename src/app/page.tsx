@@ -55,18 +55,21 @@ export default function HomePage() {
       <main className="mx-auto w-full max-w-[1180px] flex-1 px-5 pb-12 pt-10 sm:px-8 sm:pt-16">
         <section className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
           <div>
-            <p className="flex items-start gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:text-[11px] sm:tracking-[0.18em]">
-              <span
-                className="mt-[6px] h-px w-6 shrink-0 bg-ink/35 sm:mt-[7px]"
-                aria-hidden="true"
-              />
-              <span>
-                Soroban smart accounts
-                <span className="text-faint"> · </span>
-                Stellar Testnet
-              </span>
-            </p>
-            <h1 className="mt-5 font-display text-[clamp(2.75rem,7.5vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink">
+            <div className="flex items-center gap-4">
+              <BrandMark className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+              <p className="flex items-start gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:text-[11px] sm:tracking-[0.18em]">
+                <span
+                  className="mt-[6px] hidden h-px w-6 shrink-0 bg-ink/35 sm:mt-[7px] sm:block"
+                  aria-hidden="true"
+                />
+                <span>
+                  Soroban smart accounts
+                  <span className="text-faint"> · </span>
+                  Stellar Testnet
+                </span>
+              </p>
+            </div>
+            <h1 className="mt-6 font-display text-[clamp(2.75rem,7.5vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink sm:mt-7">
               Guardrails you can <em className="italic">prove.</em>
             </h1>
             <p className="mt-5 max-w-[46ch] text-pretty text-[15px] leading-relaxed text-ink-2 sm:text-base">
@@ -104,7 +107,7 @@ export default function HomePage() {
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-3">
-            <BrandMark className="h-5 w-5 text-ink" />
+            <BrandMark className="h-6 w-6 shrink-0" />
             <p className="text-[12px] text-muted">
               PolicyMesh Studio · Unaudited · Stellar Testnet only
             </p>

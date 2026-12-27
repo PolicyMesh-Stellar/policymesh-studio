@@ -20,7 +20,7 @@ export function ReceiptDrawer({ receipts, onClear }: ReceiptDrawerProps) {
   return (
     <section aria-labelledby="receipts-heading" className="card overflow-hidden">
       <div
-        className={`flex items-end justify-between gap-3 px-5 pb-5 pt-5 sm:px-7 ${
+        className={`flex items-end justify-between gap-3 px-5 pb-5 pt-6 sm:px-7 ${
           open ? "border-b border-line" : ""
         }`}
       >

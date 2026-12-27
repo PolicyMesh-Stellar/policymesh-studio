@@ -19,26 +19,17 @@ function Svg({ children, ...props }: IconProps) {
   );
 }
 
+/* The product logo is used exactly as shipped in public/logo.svg. */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="8.5" fill="currentColor" />
-      <path
-        d="M16 5.6 25.6 10.6v10.8L16 26.4 6.4 21.4V10.6L16 5.6Z"
-        fill="none"
-        stroke="#f2f0ea"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M16 10.6 21 16l-5 5.4L11 16l5-5.4Z"
-        fill="none"
-        stroke="#f2f0ea"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-      <circle cx="16" cy="16" r="1.7" fill="#f2f0ea" />
-    </svg>
+    <img
+      src="/logo.svg"
+      alt=""
+      width={256}
+      height={256}
+      draggable={false}
+      className={className}
+    />
   );
 }
 

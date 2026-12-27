@@ -1,6 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
-  <rect width="256" height="256" rx="68" fill="#191815"/>
-  <path d="M128 44.8 204.8 84.8v86.4L128 211.2 51.2 171.2V84.8L128 44.8Z" stroke="#F2F0EA" stroke-width="13.6" stroke-linejoin="round"/>
-  <path d="M128 84.8 168 128l-40 43.2L88 128l40-43.2Z" stroke="#F2F0EA" stroke-width="13.6" stroke-linejoin="round"/>
-  <circle cx="128" cy="128" r="13.6" fill="#F2F0EA"/>
+  <defs>
+    <linearGradient id="pm-grad" x1="28" y1="24" x2="228" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <radialGradient id="pm-glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#090D16" />
+  <rect width="256" height="256" rx="56" fill="url(#pm-glow)" />
+  <path
+    d="M128 34L204 66V124C204 172 171 208 128 224C85 208 52 172 52 124V66L128 34Z"
+    stroke="url(#pm-grad)"
+    stroke-width="10"
+    stroke-linejoin="round"
+    fill="#0F172A"
+    fill-opacity="0.72"
+  />
+  <path
+    d="M128 58L182 82V122C182 156 159 183 128 196C97 183 74 156 74 122V82L128 58Z"
+    stroke="#38BDF8"
+    stroke-opacity="0.45"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M128 58V196M74 82L182 122M182 82L74 122M74 122L128 196M182 122L128 196"
+    stroke="url(#pm-grad)"
+    stroke-width="3.5"
+    stroke-opacity="0.75"
+  />
+  <circle cx="128" cy="58" r="6" fill="#22D3EE" />
+  <circle cx="74" cy="82" r="6" fill="#38BDF8" />
+  <circle cx="182" cy="82" r="6" fill="#818CF8" />
+  <circle cx="74" cy="122" r="6" fill="#6366F1" />
+  <circle cx="182" cy="122" r="6" fill="#A855F7" />
+  <circle cx="128" cy="196" r="6" fill="#22D3EE" />
+  <path
+    d="M128 96L135 117L156 124L135 131L128 152L121 131L100 124L121 117L128 96Z"
+    fill="#E0F2FE"
+  />
 </svg>

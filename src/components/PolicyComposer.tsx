@@ -49,7 +49,7 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
 
   return (
     <section aria-labelledby="composer-heading" className="card overflow-hidden">
-      <header className="border-b border-line px-5 pb-6 pt-6 sm:px-8 sm:pb-7 sm:pt-7">
+      <header className="border-b border-line px-5 pb-6 pt-6 sm:px-7 sm:pb-7 sm:pt-7">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow text-faint">01 — Compose</p>
@@ -76,7 +76,7 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
 
       <div className="divide-y divide-line">
         {/* DuressPolicy */}
-        <div className="px-5 py-6 sm:px-8 sm:py-7">
+        <div className="px-5 py-6 sm:px-7 sm:py-7">
           <div className="flex items-start gap-3.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-danger/20 bg-danger/[0.07] text-danger">
               <ShieldIcon className="h-[18px] w-[18px]" />
@@ -243,7 +243,7 @@ export function PolicyComposer({ policy, onChange }: PolicyComposerProps) {
         </div>
 
         {/* AgentSpendCap */}
-        <div className="px-5 py-6 sm:px-8 sm:py-7">
+        <div className="px-5 py-6 sm:px-7 sm:py-7">
           <div className="flex items-start gap-3.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-warn/25 bg-warn/[0.07] text-warn">
               <GaugeIcon className="h-[18px] w-[18px]" />

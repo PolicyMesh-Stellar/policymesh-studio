@@ -9,8 +9,8 @@
   --pm-surface-2: #f7f5ef;
   --pm-ink: #191815;
   --pm-ink-2: #3d3b35;
-  --pm-muted: #726e64;
-  --pm-faint: #97928a;
+  --pm-muted: #5f5b53;
+  --pm-faint: #78736a;
   --pm-line: #e0dcd2;
   --pm-line-strong: #c8c3b6;
 
@@ -71,6 +71,12 @@
 
   body {
     background-color: var(--pm-canvas);
+    background-image: radial-gradient(
+      1200px 560px at 50% -12%,
+      rgba(253, 252, 249, 0.9),
+      rgba(253, 252, 249, 0) 72%
+    );
+    background-repeat: no-repeat;
     color: var(--pm-ink);
     font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", sans-serif;
@@ -106,9 +112,26 @@
   }
 
   .console-panel {
+    position: relative;
     background:
-      radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.065), transparent 58%),
+      radial-gradient(120% 90% at 8% 0%, rgba(56, 189, 248, 0.09), transparent 56%),
+      radial-gradient(90% 70% at 100% 0%, rgba(129, 140, 248, 0.08), transparent 56%),
       var(--pm-console);
+  }
+
+  .console-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(56, 189, 248, 0.55) 30%,
+      rgba(129, 140, 248, 0.55) 68%,
+      transparent
+    );
+    pointer-events: none;
   }
 
   .console-panel :where(a, button, input):focus-visible {
